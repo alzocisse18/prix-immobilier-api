@@ -120,8 +120,10 @@ tests/                ingestion (sans réseau), règles de nettoyage, API de bou
 ## Contact
 
 **Alassane Cisse** — Étudiant en Master 1 Data à [Aivancity](https://www.aivancity.ai/) (Paris),
-en recherche d'**alternance en data engineering / data science**.
+en recherche de **stage ou d'alternance en data engineering / data science**.
 
+- Rythme en alternance : 1 semaine en cours, 3 semaines en entreprise
+- Disponibilité : immédiate
 - Autre projet : [Prévision de la consommation électrique française](https://github.com/alzocisse18/prevision-conso-electrique) (pipeline dbt, modèle comparé à RTE)
 - ✉️ [alzocisse18@gmail.com](mailto:alzocisse18@gmail.com)
 - 💼 [linkedin.com/in/alassane-cissé](https://www.linkedin.com/in/alassane-ciss%C3%A9)
