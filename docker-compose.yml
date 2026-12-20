@@ -1,0 +1,31 @@
+# docker compose up -d                                   → base + API (http://localhost:8000/docs)
+# docker compose run --rm api python -m immo.pipeline    → télécharge et charge les données (~1 min)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: immo
+      POSTGRES_PASSWORD: immo
+      POSTGRES_DB: immo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immo"]
+      interval: 2s
+      retries: 15
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://immo:immo@db:5432/immo
+    ports:
+      - "8000:8000"
+    volumes:
+      - dvf:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  dvf:

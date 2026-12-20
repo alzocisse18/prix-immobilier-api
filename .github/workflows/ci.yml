@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: immo
+          POSTGRES_PASSWORD: immo
+          POSTGRES_DB: immo_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U immo" --health-interval 2s --health-retries 15
+    env:
+      TEST_DATABASE_URL: postgresql://immo:immo@localhost:5432/immo_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -v
+
+  image-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t prix-immobilier-api .
